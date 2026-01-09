@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan PKL - Presentasi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* ========================================
+           SLIDE TRANSITION ANIMATIONS (MORPH EFFECT)
+           ======================================== */
+      .slide {
+        opacity: 0;
+        transform: scale(0.8) perspective(1200px) rotateX(-20deg)
+          rotateY(-10deg);
+        filter: blur(8px) brightness(0.7);
+        transition: all 0.8s cubic-bezier(0.43, 0.13, 0.23, 0.96);
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .slide.active {
+        opacity: 1;
+        transform: scale(1) perspective(1200px) rotateX(0deg) rotateY(0deg);
+        filter: blur(0px) brightness(1);
+      }
+      .slide.prev {
+        opacity: 0;
+        transform: scale(0.8) perspective(1200px) rotateX(-20deg) rotateY(10deg);
+        filter: blur(8px) brightness(0.7);
+      }
+
+      /* Hide scrollbar */
+      html,
+      body {
+        overflow: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* ========================================
+           CONTENT ENTRY ANIMATIONS
+           ======================================== */
+
+      /* Fade in from bottom */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Fade in with scale */
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Slide in from left */
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Slide in from right */
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Floating animation for icons */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Pulse animation */
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      /* Glow animation */
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      /* Progress bar fill animation */
+      @keyframes progressFill {
+        from {
+          width: 0%;
+        }
+      }
+
+      /* Typewriter cursor blink */
+      @keyframes blink {
+        0%,
+        50% {
+          border-color: white;
+        }
+        51%,
+        100% {
+          border-color: transparent;
+        }
+      }
+
+      /* ========================================
+           ANIMATION CLASSES
+           ======================================== */
+
+      /* Elements inside active slide animate in */
+      .slide.active .animate-fade-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      .slide.active .animate-fade-scale {
+        animation: fadeInScale 0.8s ease-out forwards;
+      }
+      .slide.active .animate-slide-left {
+        animation: slideInLeft 0.8s ease-out forwards;
+      }
+      .slide.active .animate-slide-right {
+        animation: slideInRight 0.8s ease-out forwards;
+      }
+
+      /* Staggered delays for sequential animations */
+      .slide.active .delay-1 {
+        animation-delay: 0.1s;
+        opacity: 0;
+      }
+      .slide.active .delay-2 {
+        animation-delay: 0.2s;
+        opacity: 0;
+      }
+      .slide.active .delay-3 {
+        animation-delay: 0.3s;
+        opacity: 0;
+      }
+      .slide.active .delay-4 {
+        animation-delay: 0.4s;
+        opacity: 0;
+      }
+      .slide.active .delay-5 {
+        animation-delay: 0.5s;
+        opacity: 0;
+      }
+      .slide.active .delay-6 {
+        animation-delay: 0.6s;
+        opacity: 0;
+      }
+      .slide.active .delay-7 {
+        animation-delay: 0.7s;
+        opacity: 0;
+      }
+      .slide.active .delay-8 {
+        animation-delay: 0.8s;
+        opacity: 0;
+      }
+
+      /* Continuous animations */
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .animate-pulse-slow {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .animate-glow {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      /* Progress bar animation */
+      .progress-bar {
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Skill bar animation */
+      .slide.active .skill-bar {
+        animation: progressFill 1s ease-out forwards;
+      }
+      .slide.active .skill-bar.delay-1 {
+        animation-delay: 0.3s;
+      }
+      .slide.active .skill-bar.delay-2 {
+        animation-delay: 0.5s;
+      }
+      .slide.active .skill-bar.delay-3 {
+        animation-delay: 0.7s;
+      }
+
+      /* Card hover effects */
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Button hover animation */
+      .btn-animate {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-animate:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+      }
+      .btn-animate:active {
+        transform: scale(0.98);
+      }
+
+      /* Icon bounce on hover */
+      .icon-bounce:hover {
+        animation: float 0.5s ease-in-out;
+      }
+
+      /* Text gradient animation */
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .text-gradient {
+        background: linear-gradient(90deg, #ffffff, #9ca3af, #ffffff);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientShift 3s ease infinite;
+      }
+
+      /* Decorative background particles */
+      .bg-particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 6s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white font-sans">
+    <!-- Slide Container -->
+    <div id="slideContainer" class="relative w-screen h-screen overflow-hidden">
+      <!-- Slide 1: Cover -->
+      <div
+        class="slide active flex flex-col items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-black p-8 text-center"
+      >
+        <!-- Decorative particles -->
+        <div
+          class="bg-particle w-32 h-32 top-20 left-20"
+          style="animation-delay: 0s"
+        ></div>
+        <div
+          class="bg-particle w-24 h-24 bottom-32 right-32"
+          style="animation-delay: 2s"
+        ></div>
+        <div
+          class="bg-particle w-16 h-16 top-1/3 right-20"
+          style="animation-delay: 4s"
+        ></div>
+
+        <div class="mb-8 animate-fade-scale delay-1">
+          <div
+            class="w-24 h-24 mx-auto bg-gray-700 rounded-full flex items-center justify-center mb-4 animate-float animate-glow"
+          >
+            <span class="text-3xl">🏫</span>
+          </div>
+        </div>
+        <h1
+          class="text-3xl md:text-5xl font-bold mb-4 text-gradient animate-fade-up delay-2"
+        >
+          LAPORAN PRAKTIK KERJA LAPANGAN
+        </h1>
+        <h2
+          class="text-xl md:text-2xl text-gray-300 mb-8 animate-fade-up delay-3"
+        >
+          PT. Astacode
+        </h2>
+        <div class="space-y-2 text-gray-400 animate-fade-up delay-4">
+          <p class="text-lg">Nama Siswa:</p>
+          <p class="text-white font-semibold">1. Salma Mulya Sri Wahyuni</p>
+          <p class="text-white font-semibold">2. Anggi Riana Hutasuhut</p>
+          <p class="text-white font-semibold">3. Zidan Putra Adhitiya</p>
+          <p class="text-white font-semibold">4. Arief Mochammad Akbar</p>
+          <p class="text-lg mt-4">
+            Kelas: <span class="text-white font-semibold">XIII SIJA</span>
+          </p>
+          <p class="text-lg">
+            Jurusan:
+            <span class="text-white font-semibold"
+              >Sistem Informasi Jaringan dan Aplikasi</span
+            >
+          </p>
+          <p class="text-lg">
+            Sekolah:
+            <span class="text-white font-semibold">SMK Swasta Bina Putera Nusantara</span>
+          </p>
+        </div>
+        <p class="mt-8 text-gray-500 animate-fade-up delay-5">
+          Tahun Ajaran 2025/2026
+        </p>
+      </div>
+
+      <!-- Slide 2: Foreword -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 md:p-16"
+      >
+        <h2
+          class="text-3xl md:text-4xl font-bold mb-8 text-white animate-fade-up delay-1"
+        >
+          Kata Pengantar
+        </h2>
+        <div
+          class="max-w-3xl text-center space-y-4 text-gray-300 leading-relaxed"
+        >
+          <p class="animate-fade-up delay-2">
+            Puji syukur kami panjatkan kehadirat Tuhan Yang Maha Esa atas segala
+            rahmat dan karunia-Nya sehingga penulis dapat menyelesaikan laporan
+            Praktik Kerja Lapangan (PKL) ini dengan baik.
+          </p>
+          <p class="animate-fade-up delay-3">
+            Laporan ini disusun sebagai salah satu syarat dalam menyelesaikan
+            program keahlian di SMK Negeri 1 Jakarta. Dalam kesempatan ini,
+            penulis mengucapkan terima kasih kepada semua pihak yang telah
+            membantu.
+          </p>
+          <p class="animate-fade-up delay-4">
+            Penulis menyadari bahwa laporan ini masih jauh dari sempurna. Oleh
+            karena itu, kritik dan saran yang membangun sangat penulis harapkan
+            demi perbaikan di masa mendatang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 3: Company Profile -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 md:p-16"
+      >
+        <h2
+          class="text-3xl md:text-4xl font-bold mb-8 text-white animate-fade-up delay-1"
+        >
+          Profil Perusahaan
+        </h2>
+        <div class="max-w-5xl grid md:grid-cols-3 gap-8 items-start">
+          <div class="md:col-span-2 space-y-4">
+            <div
+              class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 card-hover animate-slide-left delay-2"
+            >
+              <h3 class="text-xl font-semibold mb-4 text-gray-200">
+                Informasi Umum
+              </h3>
+              <ul class="space-y-2 text-gray-400">
+                <li>
+                  <strong class="text-gray-300">Nama:</strong> PT. Tech
+                  Indonesia
+                </li>
+                <li>
+                  <strong class="text-gray-300">Bidang:</strong> Teknologi
+                  Informasi
+                </li>
+                <li>
+                  <strong class="text-gray-300">Alamat:</strong> Jl. Sudirman
+                  No. 123, Jakarta
+                </li>
+                <li>
+                  <strong class="text-gray-300">Telepon:</strong> (021)
+                  1234-5678
+                </li>
+              </ul>
+            </div>
+            <div
+              class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 card-hover animate-slide-left delay-3"
+            >
+              <h3 class="text-xl font-semibold mb-4 text-gray-200">
+                Visi & Misi
+              </h3>
+              <p class="text-gray-400 mb-2">
+                <strong class="text-gray-300">Visi:</strong> Menjadi perusahaan
+                teknologi terdepan di Indonesia.
+              </p>
+              <p class="text-gray-400">
+                <strong class="text-gray-300">Misi:</strong> Memberikan solusi
+                teknologi inovatif untuk kemajuan bangsa.
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 border-dashed card-hover animate-slide-right delay-2 flex flex-col items-center justify-center min-h-96"
+          >
+            <div class="text-center">
+              <div class="text-5xl mb-4">🏢</div>
+              <h3 class="text-lg font-semibold text-gray-200 mb-2">
+                Company Photo
+              </h3>
+              <p class="text-gray-400 text-sm">
+                Tambahkan foto perusahaan di sini
+              </p>
+              <p class="text-gray-500 text-xs mt-4 px-2">
+                Drag & drop atau gunakan CSS background-image
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Background -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 md:p-16"
+      >
+        <h2
+          class="text-3xl md:text-4xl font-bold mb-8 text-white animate-fade-up delay-1"
+        >
+          Latar Belakang PKL
+        </h2>
+        <div
+          class="max-w-3xl space-y-4 text-gray-300 leading-relaxed text-center"
+        >
+          <p class="animate-fade-up delay-2">
+            Praktik Kerja Lapangan (PKL) merupakan program wajib bagi siswa SMK
+            sebagai bentuk implementasi pembelajaran di dunia industri yang
+            sesungguhnya.
+          </p>
+          <p class="animate-fade-up delay-3">
+            Program ini bertujuan untuk memberikan pengalaman kerja nyata kepada
+            siswa sebelum memasuki dunia kerja profesional setelah lulus.
+          </p>
+          <p class="animate-fade-up delay-4">
+            Melalui PKL, siswa dapat mengaplikasikan ilmu yang dipelajari di
+            sekolah dan mengembangkan soft skills yang dibutuhkan di dunia
+            kerja.
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 5: Objectives -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Tujuan & Manfaat PKL
+        </h2>
+        <div class="max-w-4xl grid md:grid-cols-2 gap-8">
+          <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+            <h3
+              class="text-xl font-semibold mb-4 text-gray-200 flex items-center gap-2"
+            >
+              🎯 Tujuan
+            </h3>
+            <ul class="space-y-2 text-gray-400 list-disc list-inside">
+              <li>Menerapkan ilmu dari sekolah</li>
+              <li>Mengenal dunia kerja nyata</li>
+              <li>Melatih kedisiplinan dan tanggung jawab</li>
+              <li>Memenuhi syarat kelulusan</li>
+            </ul>
+          </div>
+          <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+            <h3
+              class="text-xl font-semibold mb-4 text-gray-200 flex items-center gap-2"
+            >
+              ✨ Manfaat
+            </h3>
+            <ul class="space-y-2 text-gray-400 list-disc list-inside">
+              <li>Pengalaman kerja profesional</li>
+              <li>Networking dengan industri</li>
+              <li>Peningkatan skill teknis</li>
+              <li>Kesiapan memasuki dunia kerja</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Scope of Work -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Ruang Lingkup Pekerjaan
+        </h2>
+        <div class="max-w-3xl">
+          <div class="grid gap-4">
+            <div
+              class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex items-center gap-4"
+            >
+              <span class="text-2xl">💻</span>
+              <div>
+                <h4 class="font-semibold text-gray-200">Web Development</h4>
+                <p class="text-gray-400 text-sm">
+                  Membuat dan mengembangkan website perusahaan
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex items-center gap-4"
+            >
+              <span class="text-2xl">🗄️</span>
+              <div>
+                <h4 class="font-semibold text-gray-200">Database Management</h4>
+                <p class="text-gray-400 text-sm">
+                  Mengelola dan memelihara database
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex items-center gap-4"
+            >
+              <span class="text-2xl">🔧</span>
+              <div>
+                <h4 class="font-semibold text-gray-200">Technical Support</h4>
+                <p class="text-gray-400 text-sm">
+                  Membantu penyelesaian masalah teknis
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Activities Overview -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Kegiatan Selama PKL
+        </h2>
+        <div class="max-w-4xl grid md:grid-cols-3 gap-4">
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center"
+          >
+            <div class="text-3xl mb-2">📅</div>
+            <h4 class="font-semibold text-gray-200 mb-2">Bulan 1</h4>
+            <p class="text-gray-400 text-sm">
+              Orientasi, pengenalan lingkungan kerja, dan training dasar
+            </p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center"
+          >
+            <div class="text-3xl mb-2">🚀</div>
+            <h4 class="font-semibold text-gray-200 mb-2">Bulan 2</h4>
+            <p class="text-gray-400 text-sm">
+              Mengerjakan project nyata dan kolaborasi tim
+            </p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center"
+          >
+            <div class="text-3xl mb-2">✅</div>
+            <h4 class="font-semibold text-gray-200 mb-2">Bulan 3</h4>
+            <p class="text-gray-400 text-sm">
+              Finalisasi project dan penyusunan laporan
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Tools & Technologies -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Tools & Teknologi
+        </h2>
+        <div class="max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🌐</div>
+            <p class="text-gray-300 font-medium">HTML/CSS</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">⚡</div>
+            <p class="text-gray-300 font-medium">JavaScript</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🐘</div>
+            <p class="text-gray-300 font-medium">PHP</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🗃️</div>
+            <p class="text-gray-300 font-medium">MySQL</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🎨</div>
+            <p class="text-gray-300 font-medium">Figma</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">📝</div>
+            <p class="text-gray-300 font-medium">VS Code</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🔀</div>
+            <p class="text-gray-300 font-medium">Git</p>
+          </div>
+          <div
+            class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 text-center hover:bg-gray-700/50 transition-all"
+          >
+            <div class="text-4xl mb-2">🐳</div>
+            <p class="text-gray-300 font-medium">Docker</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: Outcomes -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Hasil & Keterampilan
+        </h2>
+        <div class="max-w-3xl grid md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-gray-200">Hard Skills</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Web Development</span
+                  ><span class="text-gray-300">90%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 90%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Database</span
+                  ><span class="text-gray-300">85%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 85%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Problem Solving</span
+                  ><span class="text-gray-300">80%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 80%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-gray-200">Soft Skills</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Komunikasi</span
+                  ><span class="text-gray-300">85%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 85%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Kerja Tim</span
+                  ><span class="text-gray-300">90%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 90%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-400">Manajemen Waktu</span
+                  ><span class="text-gray-300">80%</span>
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full">
+                  <div
+                    class="h-2 bg-white rounded-full"
+                    style="width: 80%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 10: Problems & Solutions -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Kendala & Solusi
+        </h2>
+        <div class="max-w-3xl space-y-4">
+          <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+            <div class="flex gap-4">
+              <span class="text-2xl">❌</span>
+              <div>
+                <h4 class="font-semibold text-gray-200 mb-1">
+                  Kendala: Adaptasi Lingkungan Baru
+                </h4>
+                <p class="text-gray-400 text-sm">
+                  Kesulitan beradaptasi dengan budaya kerja profesional
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4 mt-3 pl-10">
+              <span class="text-2xl">✅</span>
+              <p class="text-gray-300 text-sm">
+                <strong>Solusi:</strong> Aktif bertanya dan berkomunikasi dengan
+                mentor
+              </p>
+            </div>
+          </div>
+          <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+            <div class="flex gap-4">
+              <span class="text-2xl">❌</span>
+              <div>
+                <h4 class="font-semibold text-gray-200 mb-1">
+                  Kendala: Teknologi Baru
+                </h4>
+                <p class="text-gray-400 text-sm">
+                  Harus mempelajari tools yang belum diajarkan di sekolah
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4 mt-3 pl-10">
+              <span class="text-2xl">✅</span>
+              <p class="text-gray-300 text-sm">
+                <strong>Solusi:</strong> Belajar mandiri melalui dokumentasi dan
+                tutorial online
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 11: Conclusion -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 md:p-16"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+          Kesimpulan
+        </h2>
+        <div
+          class="max-w-3xl text-center space-y-4 text-gray-300 leading-relaxed"
+        >
+          <p>
+            Kegiatan Praktik Kerja Lapangan (PKL) di PT. Tech Indonesia
+            memberikan pengalaman berharga dalam mengaplikasikan ilmu yang
+            didapat di sekolah ke dalam dunia kerja nyata.
+          </p>
+          <p>
+            Melalui program ini, penulis mendapatkan banyak pengetahuan baru,
+            keterampilan teknis, serta soft skills yang akan sangat berguna
+            untuk karir di masa depan.
+          </p>
+          <p>
+            PKL menjadi jembatan penting antara dunia pendidikan dan dunia
+            industri yang mempersiapkan siswa SMK menjadi tenaga kerja yang
+            kompeten dan siap bersaing.
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 12: Closing -->
+      <div
+        class="slide flex flex-col items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 p-8 text-center"
+      >
+        <h2 class="text-4xl md:text-6xl font-bold mb-8 text-white">
+          Terima Kasih
+        </h2>
+        <p class="text-xl text-gray-400 mb-8">atas perhatian dan waktunya</p>
+        <div class="space-y-2 text-gray-500">
+          <p>📧 email@student.sch.id</p>
+          <p>📱 +62 812-3456-7890</p>
+        </div>
+        <div class="mt-12 text-gray-600">
+          <p>SMK Negeri 1 Jakarta</p>
+          <p>Tahun Ajaran 2024/2025</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div
+      class="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-4 z-50"
+    >
+      <button
+        id="prevBtn"
+        class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full transition-all flex items-center gap-2 border border-gray-600"
+      >
+        <span>←</span> <span class="hidden md:inline">Sebelumnya</span>
+      </button>
+      <div
+        id="slideIndicator"
+        class="bg-gray-800/80 text-white px-4 py-2 rounded-full text-sm border border-gray-600"
+      >
+        Slide 1 / 12
+      </div>
+      <button
+        id="nextBtn"
+        class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full transition-all flex items-center gap-2 border border-gray-600"
+      >
+        <span class="hidden md:inline">Selanjutnya</span> <span>→</span>
+      </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed bottom-0 left-0 w-full h-1 bg-gray-800 z-50">
+      <div
+        id="progressBar"
+        class="progress-bar h-full bg-white"
+        style="width: 8.33%"
+      ></div>
+    </div>
+
+    <!-- Fullscreen Button -->
+    <button
+      id="fullscreenBtn"
+      class="fixed top-4 right-4 bg-gray-800 hover:bg-gray-700 text-white p-3 rounded-full transition-all border border-gray-600 z-50"
+      title="Fullscreen (F11)"
+    >
+      🖥️
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
